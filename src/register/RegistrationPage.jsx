@@ -97,6 +97,7 @@ const RegistrationPage = (props) => {
   const [formStartTime, setFormStartTime] = useState(null);
   // temporary error state for embedded experience because we don't want to show errors on blur
   const [temporaryErrors, setTemporaryErrors] = useState({ ...backedUpFormData.errors });
+  const [registrationComplete, setRegistrationComplete] = useState(false);
 
   const { cta, host } = queryParams;
   const buttonLabel = cta
@@ -175,6 +176,7 @@ const RegistrationPage = (props) => {
 
       // This is used by the "User Retention Rate Event" on GTM
       setCookie(getConfig().USER_RETENTION_COOKIE_NAME, true);
+      setRegistrationComplete(true);
     }
   }, [registrationResult]);
 
@@ -274,7 +276,7 @@ const RegistrationPage = (props) => {
         <Helmet>
           <title>{formatMessage(messages['register.page.title'], { siteName: getConfig().SITE_NAME })}</title>
         </Helmet>
-        <RedirectLogistration
+        {/* <RedirectLogistration
           host={host}
           authenticatedUser={registrationResult.authenticatedUser}
           success={registrationResult.success}
@@ -285,8 +287,17 @@ const RegistrationPage = (props) => {
           redirectToProgressiveProfilingPage={
             getConfig().ENABLE_PROGRESSIVE_PROFILING_ON_AUTHN && !!Object.keys(optionalFields.fields).length
           }
-        />
-        {autoSubmitRegForm && !errorCode.type ? (
+        /> */}
+        {registrationComplete ? (
+          <div className="mw-xs mt-5 text-center p-4 bg-light border rounded">
+            <h4 className="text-success mb-3">{formatMessage(messages['registration.success.title'])}</h4>
+            <div className="alert alert-success mb-4">
+              {formatMessage(messages['registration.success.check.email.before'])} 
+              <strong>{formFields.email}</strong> 
+              {formatMessage(messages['registration.success.check.email.after'])}
+            </div>
+          </div>
+        ) :autoSubmitRegForm && !errorCode.type ? (
           <div className="mw-xs mt-5 text-center">
             <Spinner animation="border" variant="primary" id="tpa-spinner" />
           </div>
