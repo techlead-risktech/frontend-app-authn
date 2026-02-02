@@ -201,6 +201,21 @@ const messages = defineMessages({
     defaultMessage: 'Did you mean',
     description: 'Did you mean alert suggestion',
   },
+  'registration.success.title': {
+    id: 'registration.success.title',
+    defaultMessage: 'Registration Successful!',
+    description: 'Title of success message block',
+  },
+  'registration.success.check.email.before': {
+    id: 'registration.success.check.email.before',
+    defaultMessage: 'Please check your email ',
+    description: 'Success message after registration',
+  },
+  'registration.success.check.email.after': {
+    id: 'registration.success.check.email.after',
+    defaultMessage: ' and click the activation link to verify your account.',
+    description: 'Success message after registration',
+  },
 });
 
 export default messages;
